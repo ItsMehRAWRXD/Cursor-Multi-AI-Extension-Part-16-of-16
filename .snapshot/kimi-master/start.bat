@@ -1,0 +1,6 @@
+@echo off
+echo Installing Kimi-Master dependencies...
+npm install
+
+echo Starting Kimi-Master server...
+node index.js

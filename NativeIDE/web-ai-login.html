@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Login Portal</title>
+    <style>
+        body { font-family: Arial; background: #1a1a1a; color: white; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .ai-service { background: #2d2d2d; margin: 10px 0; padding: 20px; border-radius: 10px; }
+        .ai-service h3 { color: #4CAF50; margin: 0 0 10px 0; }
+        input { width: 300px; padding: 8px; margin: 5px; background: #333; color: white; border: 1px solid #555; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #45a049; }
+        .status { margin-top: 10px; padding: 10px; border-radius: 5px; }
+        .connected { background: #2d5a2d; }
+        .disconnected { background: #5a2d2d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Services Login Portal</h1>
+        
+        <div class="ai-service">
+            <h3>🤖 Ollama (Local)</h3>
+            <p>Local AI - No login required</p>
+            <button onclick="testOllama()">Test Connection</button>
+            <div id="ollama-status" class="status disconnected">Status: Not tested</div>
+        </div>
+        
+        <div class="ai-service">
+            <h3>☁️ Amazon Q</h3>
+            <input type="text" id="aws-key" placeholder="AWS Access Key">
+            <input type="password" id="aws-secret" placeholder="AWS Secret Key">
+            <input type="text" id="aws-region" placeholder="Region (us-east-1)" value="us-east-1">
+            <button onclick="connectAWS()">Connect</button>
+            <div id="aws-status" class="status disconnected">Status: Not connected</div>
+        </div>
+        
+        <div class="ai-service">
+            <h3>🧠 Claude (Anthropic)</h3>
+            <input type="password" id="claude-key" placeholder="Anthropic API Key">
+            <button onclick="connectClaude()">Connect</button>
+            <div id="claude-status" class="status disconnected">Status: Not connected</div>
+        </div>
+        
+        <div class="ai-service">
+            <h3>🤖 ChatGPT (OpenAI)</h3>
+            <input type="password" id="openai-key" placeholder="OpenAI API Key">
+            <button onclick="connectOpenAI()">Connect</button>
+            <div id="openai-status" class="status disconnected">Status: Not connected</div>
+        </div>
+        
+        <div class="ai-service">
+            <h3>💎 Gemini (Google)</h3>
+            <input type="password" id="gemini-key" placeholder="Google AI API Key">
+            <button onclick="connectGemini()">Connect</button>
+            <div id="gemini-status" class="status disconnected">Status: Not connected</div>
+        </div>
+        
+        <button onclick="saveCredentials()" style="margin-top: 20px; background: #2196F3;">Save All Credentials</button>
+        <button onclick="testAll()" style="margin-top: 20px; background: #FF9800;">Test All Connections</button>
+    </div>
+
+    <script>
+        async function testOllama() {
+            try {
+                const response = await fetch('http://localhost:11434/api/generate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({model: 'codellama:7b', prompt: 'Hello', stream: false})
+                });
+                
+                if (response.ok) {
+                    document.getElementById('ollama-status').className = 'status connected';
+                    document.getElementById('ollama-status').textContent = 'Status: Connected ✅';
+                } else {
+                    throw new Error('Connection failed');
+                }
+            } catch (error) {
+                document.getElementById('ollama-status').className = 'status disconnected';
+                document.getElementById('ollama-status').textContent = 'Status: Disconnected ❌';
+            }
+        }
+        
+        function connectAWS() {
+            const key = document.getElementById('aws-key').value;
+            const secret = document.getElementById('aws-secret').value;
+            const region = document.getElementById('aws-region').value;
+            
+            if (key && secret) {
+                localStorage.setItem('aws-credentials', JSON.stringify({key, secret, region}));
+                document.getElementById('aws-status').className = 'status connected';
+                document.getElementById('aws-status').textContent = 'Status: Credentials saved ✅';
+            } else {
+                alert('Please enter AWS credentials');
+            }
+        }
+        
+        function connectClaude() {
+            const key = document.getElementById('claude-key').value;
+            if (key) {
+                localStorage.setItem('claude-key', key);
+                document.getElementById('claude-status').className = 'status connected';
+                document.getElementById('claude-status').textContent = 'Status: API key saved ✅';
+            } else {
+                alert('Please enter Claude API key');
+            }
+        }
+        
+        function connectOpenAI() {
+            const key = document.getElementById('openai-key').value;
+            if (key) {
+                localStorage.setItem('openai-key', key);
+                document.getElementById('openai-status').className = 'status connected';
+                document.getElementById('openai-status').textContent = 'Status: API key saved ✅';
+            } else {
+                alert('Please enter OpenAI API key');
+            }
+        }
+        
+        function connectGemini() {
+            const key = document.getElementById('gemini-key').value;
+            if (key) {
+                localStorage.setItem('gemini-key', key);
+                document.getElementById('gemini-status').className = 'status connected';
+                document.getElementById('gemini-status').textContent = 'Status: API key saved ✅';
+            } else {
+                alert('Please enter Gemini API key');
+            }
+        }
+        
+        function saveCredentials() {
+            connectAWS();
+            connectClaude();
+            connectOpenAI();
+            connectGemini();
+            alert('All credentials saved to browser storage!');
+        }
+        
+        async function testAll() {
+            await testOllama();
+            // Add actual API tests for other services here
+            alert('Connection tests completed! Check status indicators.');
+        }
+        
+        // Load saved credentials on page load
+        window.onload = function() {
+            const awsCreds = JSON.parse(localStorage.getItem('aws-credentials') || '{}');
+            if (awsCreds.key) {
+                document.getElementById('aws-key').value = awsCreds.key;
+                document.getElementById('aws-secret').value = awsCreds.secret;
+                document.getElementById('aws-region').value = awsCreds.region || 'us-east-1';
+                document.getElementById('aws-status').className = 'status connected';
+                document.getElementById('aws-status').textContent = 'Status: Credentials loaded ✅';
+            }
+            
+            if (localStorage.getItem('claude-key')) {
+                document.getElementById('claude-key').value = localStorage.getItem('claude-key');
+                document.getElementById('claude-status').className = 'status connected';
+                document.getElementById('claude-status').textContent = 'Status: API key loaded ✅';
+            }
+            
+            if (localStorage.getItem('openai-key')) {
+                document.getElementById('openai-key').value = localStorage.getItem('openai-key');
+                document.getElementById('openai-status').className = 'status connected';
+                document.getElementById('openai-status').textContent = 'Status: API key loaded ✅';
+            }
+            
+            if (localStorage.getItem('gemini-key')) {
+                document.getElementById('gemini-key').value = localStorage.getItem('gemini-key');
+                document.getElementById('gemini-status').className = 'status connected';
+                document.getElementById('gemini-status').textContent = 'Status: API key loaded ✅';
+            }
+        };
+    </script>
+
+    <!-- BigDaddyG Auto-Connection Script -->
+    <script>
+    (function() {
+        console.log('🔗 BigDaddyG Auto-Connection loading...');
+        
+        // Auto-connection configuration
+        const config = {
+            mainServer: 'http://localhost:3000',
+            websocket: 'ws://localhost:8001',
+            fallback: 'http://localhost:3003',
+            timeout: 5000
+        };
+        
+        // Connection manager
+        class BigDaddyGConnection {
+            constructor() {
+                this.connected = false;
+                this.fallbackMode = false;
+                this.ws = null;
+                this.retryCount = 0;
+                this.maxRetries = 3;
+            }
+            
+            async connect() {
+                try {
+                    // Try main WebSocket first
+                    await this.connectWebSocket();
+                } catch (error) {
+                    console.log('⚠️ Main connection failed, trying fallback...');
+                    await this.connectFallback();
+                }
+            }
+            
+            async connectWebSocket() {
+                return new Promise((resolve, reject) => {
+                    this.ws = new WebSocket(config.websocket);
+                    
+                    this.ws.onopen = () => {
+                        console.log('✅ Connected to BigDaddyG WebSocket');
+                        this.connected = true;
+                        this.fallbackMode = false;
+                        resolve();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.log('❌ WebSocket connection failed:', error);
+                        reject(error);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.connected = false;
+                        if (this.retryCount < this.maxRetries) {
+                            this.retryCount++;
+                            console.log(`🔄 Retrying connection (${this.retryCount}/${this.maxRetries})...`);
+                            setTimeout(() => this.connect(), 2000);
+                        }
+                    };
+                    
+                    // Timeout
+                    setTimeout(() => {
+                        if (!this.connected) {
+                            this.ws.close();
+                            reject(new Error('Connection timeout'));
+                        }
+                    }, config.timeout);
+                });
+            }
+            
+            async connectFallback() {
+                try {
+                    const response = await fetch(config.fallback + '/api/fallback/status');
+                    const data = await response.json();
+                    console.log('✅ Connected to BigDaddyG Fallback mode');
+                    this.connected = true;
+                    this.fallbackMode = true;
+                } catch (error) {
+                    console.log('❌ Fallback connection also failed:', error);
+                    throw error;
+                }
+            }
+            
+            send(message) {
+                if (this.connected && !this.fallbackMode && this.ws) {
+                    this.ws.send(JSON.stringify(message));
+                } else if (this.fallbackMode) {
+                    // Handle fallback mode
+                    this.handleFallbackMessage(message);
+                }
+            }
+            
+            handleFallbackMessage(message) {
+                console.log('📤 Fallback mode - message:', message);
+                // Implement fallback message handling
+            }
+        }
+        
+        // Initialize connection
+        window.BigDaddyGConnection = new BigDaddyGConnection();
+        window.BigDaddyGConnection.connect();
+        
+        // Global functions for easy use
+        window.bigdaddyg = {
+            send: (msg) => window.BigDaddyGConnection.send(msg),
+            connected: () => window.BigDaddyGConnection.connected,
+            fallback: () => window.BigDaddyGConnection.fallbackMode
+        };
+        
+        console.log('🎉 BigDaddyG Auto-Connection ready!');
+    })();
+    </script>
+    <!-- End BigDaddyG Auto-Connection Script -->
+</body>
+</html>

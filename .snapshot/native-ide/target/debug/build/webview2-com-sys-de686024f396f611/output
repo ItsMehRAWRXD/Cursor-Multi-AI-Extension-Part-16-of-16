@@ -1,0 +1,2 @@
+cargo:rustc-link-search=native=d:\cursor-multi-ai-extension\native-ide\target\debug\build\webview2-com-sys-de686024f396f611\out\x64
+cargo:rustc-link-lib=advapi32

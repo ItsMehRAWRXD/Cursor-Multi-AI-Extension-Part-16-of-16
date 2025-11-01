@@ -1,0 +1,219 @@
+.search-controls {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: #252526;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.search-btn {
+    padding: 4px 12px;
+    background: #0e639c;
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #1177bb;
+}
+
+.search-controls label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #cccccc;
+    font-size: 12px;
+}
+
+.search-result {
+    padding: 8px;
+    border-bottom: 1px solid #3c3c3c;
+    cursor: pointer;
+}
+
+.search-result:hover {
+    background: #2d2d30;
+}
+
+.result-file {
+    font-weight: bold;
+    color: #4ec9b0;
+    font-size: 12px;
+}
+
+.result-line {
+    color: #cccccc;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.search-summary {
+    padding: 8px;
+    background: #252526;
+    color: #cccccc;
+    font-size: 12px;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.no-results {
+    padding: 16px;
+    text-align: center;
+    color: #858585;
+}
+
+.git-status {
+    margin-left: auto;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.git-modified {
+    background: #f0ad4e;
+    color: #000;
+}
+
+.git-added {
+    background: #5cb85c;
+    color: #fff;
+}
+
+.git-deleted {
+    background: #d9534f;
+    color: #fff;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #2d2d30;
+    border-right: 1px solid #3c3c3c;
+    cursor: pointer;
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.tab:hover {
+    background: #37373d;
+}
+
+.tab.active {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+.tab-icon {
+    font-size: 10px;
+    color: #858585;
+}
+
+.tab-dirty {
+    color: #f0ad4e;
+    font-size: 16px;
+}
+
+.tab-close {
+    background: none;
+    border: none;
+    color: #858585;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.tab-close:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.tabs-container {
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+}
+
+.tab-actions {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: #252526;
+}
+
+.tab-action-btn {
+    padding: 4px 8px;
+    background: #0e639c;
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.tab-action-btn:hover {
+    background: #1177bb;
+}
+
+.command-palette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 100px;
+    z-index: 10000;
+}
+
+.command-palette.hidden {
+    display: none;
+}
+
+.palette-container {
+    width: 600px;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+#palette-input {
+    width: 100%;
+    padding: 12px;
+    background: #3c3c3c;
+    border: none;
+    color: #cccccc;
+    font-size: 14px;
+    outline: none;
+}
+
+#palette-results {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.palette-item {
+    padding: 10px 12px;
+    color: #cccccc;
+    cursor: pointer;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.palette-item:hover {
+    background: #2d2d30;
+}
+
+.palette-item.selected {
+    background: #0e639c;
+    color: #ffffff;
+}
